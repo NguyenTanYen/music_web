@@ -29,7 +29,7 @@
   function paintCover(el, song) {
     if (!el || !song) return;
     if (song.cover) {
-      el.style.background = `#11151c url("${encodeURI(song.cover)}") center / cover no-repeat`;
+      el.style.background = `#1c2230 url("${encodeURI(song.cover)}") center / cover no-repeat`;
       el.innerHTML = "";
       return;
     }
@@ -44,7 +44,7 @@
     const letter = esc((song.title || "?").replace(/^[^\p{L}\p{N}]+/u, "").charAt(0).toUpperCase() || "♪");
     el.style.background =
       `radial-gradient(circle at 25% 20%, ${a}66, transparent 55%),` +
-      `radial-gradient(circle at 85% 90%, ${b}77, transparent 55%), #12161f`;
+      `radial-gradient(circle at 85% 90%, ${b}77, transparent 55%), #1c2230`;
     el.innerHTML =
       `<svg class="wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
          <defs><linearGradient id="g${h}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>

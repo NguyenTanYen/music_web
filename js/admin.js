@@ -294,7 +294,7 @@
     if (!audioSrc) { ap.removeAttribute("src"); ap.load(); }
     // ảnh bìa
     const cp = $("coverPreview");
-    if (files.cover.file) { cp.style.background = `#11151c url("${files.cover.url}") center / cover no-repeat`; cp.innerHTML = ""; }
+    if (files.cover.file) { cp.style.background = `#1c2230 url("${files.cover.url}") center / cover no-repeat`; cp.innerHTML = ""; }
     else paintCover(cp, { id: $("fId").value || "x", title: $("fTitle").value || "?", cover: files.cover.clear ? "" : (s.cover || "") });
   }
 

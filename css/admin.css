@@ -24,7 +24,7 @@ code { font-family: var(--mono); font-size: .85em; background: var(--panel-2); b
 .field > span { font-family: var(--mono); font-size: .76rem; color: var(--muted); }
 .field > span i { color: var(--red); font-style: normal; }
 .field input, .field textarea, .lyrics-edit textarea {
-  width: 100%; background: #0d1117; color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  width: 100%; background: #141923; color: var(--text); border: 1px solid var(--line); border-radius: 8px;
   padding: 9px 12px; font-family: var(--sans); font-size: .95rem; outline: none; transition: border-color .15s, box-shadow .15s;
 }
 .field input:focus, .field textarea:focus, .lyrics-edit textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px #d2a8ff1f; }
@@ -54,7 +54,7 @@ code { font-family: var(--mono); font-size: .85em; background: var(--panel-2); b
 .song-list .empty-li { font-family: var(--mono); font-size: .8rem; color: var(--dim); padding: 8px 10px; }
 
 .main { display: grid; gap: 16px; min-width: 0; }
-.panel { background: #0d1117; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.panel { background: #181e2a; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .welcome { display: grid; place-items: center; min-height: 340px; }
 .ascii { font-family: var(--mono); color: var(--purple); font-size: .9rem; margin: 0; }
 .dirty-dot { color: var(--orange); margin-right: auto; padding-left: 8px; font-size: .9rem; }
@@ -90,7 +90,7 @@ code { font-family: var(--mono); font-size: .85em; background: var(--panel-2); b
 .le-col { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
 .le-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: .76rem; color: var(--muted); padding: 0 2px 6px; }
 .lyrics-edit textarea { font-family: var(--mono); font-size: .86rem; line-height: 1.7; min-height: 360px; resize: vertical; tab-size: 2; }
-.lyrics.preview { --lyric-size: 15px; border: 1px solid var(--line); border-radius: 8px; background: #0b0e14; min-height: 360px; max-height: 560px; overflow: auto; padding: 12px 0; }
+.lyrics.preview { --lyric-size: 15px; border: 1px solid var(--line); border-radius: 8px; background: #161b26; min-height: 360px; max-height: 560px; overflow: auto; padding: 12px 0; }
 .hint { font-size: .78rem; color: var(--dim); margin: 6px 0 0; }
 
 .form-actions { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--panel); }
@@ -99,7 +99,7 @@ code { font-family: var(--mono); font-size: .85em; background: var(--panel-2); b
 .danger-btn:hover { border-color: var(--red); background: #ff7b7214; }
 
 /* ---------- console ---------- */
-.console { background: #07090d; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.console { background: #121722; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .console-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; font-family: var(--mono); font-size: .7rem; color: var(--dim); border-bottom: 1px solid var(--line); letter-spacing: .08em; }
 .console pre { margin: 0; padding: 10px 14px; font-family: var(--mono); font-size: .78rem; line-height: 1.65; max-height: 190px; min-height: 64px; overflow: auto; color: var(--muted); white-space: pre-wrap; }
 .console .l-ok { color: var(--green); } .console .l-err { color: var(--red); } .console .l-cmd { color: var(--text); } .console .l-cmd::before { content: "$ "; color: var(--green); }
