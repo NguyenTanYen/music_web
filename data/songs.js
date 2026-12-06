@@ -12,25 +12,13 @@ window.MUSIC_DATA = {
   },
   "songs": [
     {
-      "id": "nang-som-mai",
-      "title": "Nắng Sớm Mai (bài mẫu)",
-      "year": 2026,
-      "moods": ["Vui tươi", "Ballad"],
-      "key": "C",
-      "tempo": "96 BPM",
-      "duration": 0,
-      "audio": "",
-      "cover": "",
-      "sheet": "",
-      "note": "Bài mẫu để xem giao diện. Vào admin.html để xoá và đăng bài của bạn.",
-      "lyrics": "# Đoạn 1\n[C]Sáng nay thức dậy [G]thấy nắng bên thềm\n[Am]Gió khẽ đưa tay [Em]vuốt mái tóc mềm\n[F]Ly cà phê nhỏ [C]còn thơm mùi [Am]khói\n[Dm]Mình mỉm cười chào [G]một ngày mới êm\n\n# Điệp khúc\n[C]Hãy cứ hát [G]lên, dù trời [Am]mưa hay [Em]nắng\n[F]Mỗi bước chân [C]đi là một [Dm]nốt nhạc [G]vang\n[C]Hãy cứ sống [G]vui, nhẹ như [Am]mây bay [Em]trắng\n[F]Đời còn dài [G]lắm, cứ yêu [C]đời",
-      "createdAt": "2026-12-07"
-    },
-    {
       "id": "dap-xe-qua-pho",
       "title": "Đạp Xe Qua Phố (bài mẫu)",
       "year": 2026,
-      "moods": ["Vui tươi", "Pop"],
+      "moods": [
+        "Vui tươi",
+        "Pop"
+      ],
       "key": "G",
       "tempo": "118 BPM",
       "duration": 0,
