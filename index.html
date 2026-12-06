@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Góc Nhạc Nhỏ</title>
+  <meta name="description" content="Những bài hát tự sáng tác — lời, hợp âm và bản demo." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23ff7a59'/><path d='M26 44a6 6 0 1 1-4-5.7V18l20-4v22a6 6 0 1 1-4-5.7V20l-12 2.4z' fill='%23fff'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="sun" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Góc nhạc nhỏ của</p>
+      <h1 id="artistName">…</h1>
+      <p id="tagline" class="tagline"></p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="playAllBtn">▶ Nghe tất cả</button>
+        <a class="btn btn-ghost" href="#about">Về mình</a>
+      </div>
+      <p class="stats" id="stats"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- DANH SÁCH -->
+    <section id="listView">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Tìm tên bài hoặc một câu hát…" aria-label="Tìm bài hát" />
+        <div class="chips" id="moodChips" role="group" aria-label="Lọc theo cảm xúc"></div>
+      </div>
+      <div class="grid" id="songGrid"></div>
+      <p class="empty" id="emptyMsg" hidden>Không tìm thấy bài nào. Thử từ khoá khác nhé!</p>
+    </section>
+
+    <!-- CHI TIẾT BÀI HÁT -->
+    <section id="detailView" hidden>
+      <a href="#" class="back">← Tất cả bài hát</a>
+      <div class="detail">
+        <aside class="detail-side">
+          <div class="cover big" id="dCover"></div>
+          <h2 id="dTitle"></h2>
+          <ul class="meta" id="dMeta"></ul>
+          <p class="note" id="dNote"></p>
+          <button class="btn btn-primary wide" id="dPlay">▶ Nghe demo</button>
+          <a class="btn btn-ghost wide" id="dSheet" target="_blank" rel="noopener" hidden>📄 Xem bản nhạc</a>
+          <button class="btn btn-ghost wide" id="dCopy">Sao chép lời</button>
+        </aside>
+        <article class="lyrics-card">
+          <div class="lyrics-tools">
+            <label class="switch"><input type="checkbox" id="chordToggle" checked /> <span>Hiện hợp âm</span></label>
+            <div class="transpose" id="transposeBox">
+              <button id="tDown" aria-label="Hạ nửa cung">−</button>
+              <span id="tLabel">Tông gốc</span>
+              <button id="tUp" aria-label="Nâng nửa cung">+</button>
+            </div>
+            <div class="fontsize">
+              <button id="fDown" aria-label="Chữ nhỏ hơn">A−</button>
+              <button id="fUp" aria-label="Chữ lớn hơn">A+</button>
+            </div>
+          </div>
+          <div class="lyrics" id="dLyrics"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>Về mình</h2>
+      <p id="aboutText"></p>
+      <div class="contact" id="contact"></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© <span id="year"></span> <span id="footName"></span>. Lời và nhạc thuộc bản quyền tác giả.</p>
+  </footer>
+
+  <!-- THANH PHÁT NHẠC -->
+  <div class="player" id="player" hidden>
+    <div class="p-song">
+      <div class="cover small" id="pCover"></div>
+      <div class="p-text">
+        <a href="#" id="pTitle" class="p-title"></a>
+        <span id="pStatus" class="p-status"></span>
+      </div>
+    </div>
+    <div class="p-controls">
+      <button id="pPrev" aria-label="Bài trước">⏮</button>
+      <button id="pPlay" class="p-play" aria-label="Phát / tạm dừng">▶</button>
+      <button id="pNext" aria-label="Bài tiếp">⏭</button>
+      <button id="pLoop" aria-label="Lặp lại bài" title="Lặp lại bài">🔁</button>
+    </div>
+    <div class="p-progress">
+      <span id="pCur">0:00</span>
+      <input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Tua" />
+      <span id="pDur">0:00</span>
+    </div>
+    <input type="range" id="pVol" min="0" max="1" step="0.01" value="0.9" aria-label="Âm lượng" class="p-vol" />
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="data/songs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
