@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>admin · ~/music</title>
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d12'/><path d='M14 22l10 10-10 10' stroke='%23d2a8ff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><rect x='30' y='38' width='20' height='5' rx='2' fill='%237ee787'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin">
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <nav class="topbar wrap-wide">
+    <a class="logo" href="index.html">~/<b>music</b>/<span class="adm">admin</span><span class="blink">_</span></a>
+    <div class="nav-right" id="navActions" hidden>
+      <span class="repo-badge" id="repoBadge"></span>
+      <a class="nav-link" href="index.html" target="_blank" rel="noopener">xem trang ↗</a>
+      <button class="tool" id="reloadBtn" title="Tải lại dữ liệu từ GitHub">⟳ tải lại</button>
+      <button class="tool" id="logoutBtn">đăng xuất</button>
+    </div>
+  </nav>
+
+  <!-- ĐĂNG NHẬP -->
+  <section id="loginView" class="login wrap-wide">
+    <div class="terminal login-card">
+      <div class="term-bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>git auth — admin</span></div>
+      <form id="loginForm" class="login-body" autocomplete="off">
+        <p class="prompt"><span class="g">$</span> gh auth login --with-token</p>
+        <label class="field">
+          <span>repo</span>
+          <input id="lgRepo" value="NguyenTanYen/music_web" required pattern="[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+" />
+        </label>
+        <label class="field">
+          <span>branch</span>
+          <input id="lgBranch" value="main" required />
+        </label>
+        <label class="field">
+          <span>token</span>
+          <input id="lgToken" type="password" placeholder="github_pat_…" required autocomplete="off" />
+        </label>
+        <label class="check"><input type="checkbox" id="lgRemember" /> Ghi nhớ trên máy này (chỉ bật trên máy cá nhân)</label>
+        <button class="btn btn-primary wide" id="loginBtn" type="submit">→ Đăng nhập</button>
+        <p class="err-line" id="loginErr" hidden></p>
+        <details class="help">
+          <summary>Lấy token ở đâu? (làm 1 lần, ~1 phút)</summary>
+          <ol>
+            <li>Mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token mới</a>.</li>
+            <li><b>Token name</b>: music-admin · <b>Expiration</b>: tuỳ bạn (ví dụ 1 năm).</li>
+            <li><b>Repository access</b> → <i>Only select repositories</i> → chọn <code>music_web</code>.</li>
+            <li><b>Permissions → Repository permissions → Contents</b>: <i>Read and write</i>.</li>
+            <li>Bấm <b>Generate token</b>, copy và dán vào ô token ở trên.</li>
+          </ol>
+          <p class="muted">Token chỉ lưu trong trình duyệt của bạn, không bao giờ được đẩy lên repo. Đừng gửi token cho ai.</p>
+        </details>
+      </form>
+    </div>
+  </section>
+
+  <!-- ỨNG DỤNG -->
+  <section id="appView" class="app wrap-wide" hidden>
+    <aside class="sidebar">
+      <div class="side-head">
+        <span class="cmt">// EXPLORER</span>
+      </div>
+      <button class="btn btn-primary wide" id="newSongBtn">+ bài mới</button>
+      <button class="side-item settings" id="settingsBtn">⚙ site.config</button>
+      <div class="side-label"><span>songs/</span><span id="songCount" class="muted"></span></div>
+      <ul class="song-list" id="songList"></ul>
+      <button class="btn wide" id="saveOrderBtn" hidden>💾 lưu thứ tự</button>
+    </aside>
+
+    <main class="main">
+      <!-- màn chào -->
+      <div class="panel welcome" id="welcomePane">
+        <pre class="ascii">
+  ♪  ┌─────────────────────────┐
+     │  music admin  v1.0      │
+     │  chọn một bài để sửa,   │
+     │  hoặc bấm "+ bài mới"   │
+     └─────────────────────────┘</pre>
+      </div>
+
+      <!-- form bài hát -->
+      <form class="panel" id="songForm" hidden autocomplete="off">
+        <div class="editor-tabs">
+          <span class="tab active" id="formTab">new-song.json</span>
+          <span class="dirty-dot" id="dirtyDot" hidden title="Có thay đổi chưa lưu">●</span>
+        </div>
+        <div class="form-body">
+          <div class="form-grid">
+            <label class="field span-2">
+              <span>title <i>*</i></span>
+              <input id="fTitle" required maxlength="120" placeholder="Tên bài hát" />
+            </label>
+            <label class="field">
+              <span>id (link)</span>
+              <input id="fId" required pattern="[a-z0-9\-]+" maxlength="60" placeholder="ten-bai-hat" />
+            </label>
+            <label class="field">
+              <span>year</span>
+              <input id="fYear" type="number" min="1900" max="2100" />
+            </label>
+            <label class="field">
+              <span>key (tông)</span>
+              <input id="fKey" maxlength="8" placeholder="C, Am, F#…" />
+            </label>
+            <label class="field">
+              <span>tempo</span>
+              <input id="fTempo" maxlength="20" placeholder="96 BPM" />
+            </label>
+            <label class="field span-2">
+              <span>moods (cách nhau bằng dấu phẩy)</span>
+              <input id="fMoods" placeholder="Vui tươi, Ballad" />
+              <div class="mood-suggest" id="moodSuggest"></div>
+            </label>
+            <label class="field span-2">
+              <span>note</span>
+              <input id="fNote" maxlength="300" placeholder="Một dòng giới thiệu về bài hát" />
+            </label>
+          </div>
+
+          <div class="files">
+            <div class="drop" data-kind="audio">
+              <div class="drop-head"><span class="drop-ico">♫</span><b>demo</b><span class="muted">mp3 / m4a / wav</span></div>
+              <div class="drop-cur" id="curAudio"></div>
+              <audio id="audioPreview" controls hidden></audio>
+              <div class="drop-actions">
+                <label class="tool file-pick">chọn file<input type="file" id="inAudio" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden /></label>
+                <button type="button" class="tool danger" data-clear="audio">xoá</button>
+              </div>
+            </div>
+            <div class="drop" data-kind="cover">
+              <div class="drop-head"><span class="drop-ico">▣</span><b>ảnh bìa</b><span class="muted">jpg / png / webp</span></div>
+              <div class="cover-preview cover" id="coverPreview"></div>
+              <div class="drop-cur" id="curCover"></div>
+              <div class="drop-actions">
+                <label class="tool file-pick">chọn file<input type="file" id="inCover" accept="image/*" hidden /></label>
+                <button type="button" class="tool danger" data-clear="cover">xoá</button>
+              </div>
+            </div>
+            <div class="drop" data-kind="sheet">
+              <div class="drop-head"><span class="drop-ico">≣</span><b>bản nhạc</b><span class="muted">pdf / ảnh</span></div>
+              <div class="drop-cur" id="curSheet"></div>
+              <div class="drop-actions">
+                <label class="tool file-pick">chọn file<input type="file" id="inSheet" accept=".pdf,image/*" hidden /></label>
+                <button type="button" class="tool danger" data-clear="sheet">xoá</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lyrics-edit">
+            <div class="le-col">
+              <div class="le-head">
+                <span>lyrics.txt</span>
+                <span class="tool-group">
+                  <button type="button" class="tool" id="insChord" title="Chèn [ ] tại con trỏ">[ ]</button>
+                  <button type="button" class="tool" id="insSection" title="Chèn tiêu đề đoạn"># đoạn</button>
+                </span>
+              </div>
+              <textarea id="fLyrics" spellcheck="false" placeholder="# Đoạn 1&#10;[C]Lời bài hát [G]ở đây&#10;&#10;# Điệp khúc&#10;[Am]…"></textarea>
+              <p class="hint">Cú pháp: <code>[C]chữ</code> đặt hợp âm trước chữ · <code># Điệp khúc</code> là tiêu đề đoạn · dòng trống để ngăn đoạn.</p>
+            </div>
+            <div class="le-col">
+              <div class="le-head"><span>preview</span></div>
+              <div class="lyrics preview" id="lyricsPreview"></div>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn danger-btn" id="deleteBtn" hidden>🗑 xoá bài</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn" id="cancelBtn">huỷ</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">💾 lưu &amp; đăng</button>
+        </div>
+      </form>
+
+      <!-- cài đặt trang -->
+      <form class="panel" id="settingsForm" hidden autocomplete="off">
+        <div class="editor-tabs"><span class="tab active">site.config</span></div>
+        <div class="form-body">
+          <div class="form-grid">
+            <label class="field span-2"><span>tên nghệ sĩ</span><input id="sArtist" maxlength="80" /></label>
+            <label class="field span-2"><span>tagline</span><input id="sTagline" maxlength="200" /></label>
+            <label class="field span-2"><span>giới thiệu (about)</span><textarea id="sAbout" rows="4" maxlength="1500"></textarea></label>
+            <label class="field"><span>email</span><input id="sEmail" type="email" /></label>
+            <label class="field"><span>facebook (link)</span><input id="sFacebook" type="url" placeholder="https://facebook.com/…" /></label>
+            <label class="field span-2"><span>youtube (link)</span><input id="sYoutube" type="url" placeholder="https://youtube.com/@…" /></label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <span class="spacer"></span>
+          <button type="submit" class="btn btn-primary">💾 lưu &amp; đăng</button>
+        </div>
+      </form>
+
+      <!-- console -->
+      <div class="console" id="console">
+        <div class="console-head"><span>TERMINAL</span><button class="tool" id="clearLog" type="button">clear</button></div>
+        <pre id="log"></pre>
+      </div>
+    </main>
+  </section>
+
+  <!-- hộp thoại xác nhận -->
+  <div class="palette" id="modal" hidden>
+    <div class="palette-box modal-box" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p id="modalMsg"></p>
+      <div class="form-actions">
+        <span class="spacer"></span>
+        <button class="btn" id="modalCancel">huỷ</button>
+        <button class="btn btn-primary" id="modalOk">ok</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/github.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

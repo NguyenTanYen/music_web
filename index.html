@@ -3,85 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Góc Nhạc Nhỏ</title>
-  <meta name="description" content="Những bài hát tự sáng tác — lời, hợp âm và bản demo." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23ff7a59'/><path d='M26 44a6 6 0 1 1-4-5.7V18l20-4v22a6 6 0 1 1-4-5.7V20l-12 2.4z' fill='%23fff'/></svg>" />
+  <title>~/music</title>
+  <meta name="description" content="Những bài hát tự sáng tác: lời, hợp âm và bản demo." />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d12'/><path d='M14 22l10 10-10 10' stroke='%237ee787' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M36 18v20a5 5 0 1 1-4-4.9V18h14v6H36' fill='%23d2a8ff'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="sun" aria-hidden="true"></div>
+  <div class="bg-fx" aria-hidden="true"></div>
 
-  <header class="hero">
-    <div class="wrap hero-inner">
-      <p class="eyebrow">Góc nhạc nhỏ của</p>
-      <h1 id="artistName">…</h1>
+  <nav class="topbar wrap">
+    <a class="logo" href="#">~/<b id="logoName">music</b><span class="blink">_</span></a>
+    <div class="nav-right">
+      <button class="kbd-btn" id="cmdBtn" aria-label="Tìm nhanh">
+        <span>Tìm nhanh</span><kbd>Ctrl</kbd><kbd>K</kbd>
+      </button>
+      <a class="nav-link" href="#about">about.md</a>
+    </div>
+  </nav>
+
+  <header class="hero wrap" id="hero">
+    <div class="hero-text">
+      <p class="prompt"><span class="g">➜</span> <span class="c">~</span> hello, world <span class="wave-hand">👋</span></p>
+      <h1 id="artistName" class="title-grad">…</h1>
       <p id="tagline" class="tagline"></p>
       <div class="hero-actions">
-        <button class="btn btn-primary" id="playAllBtn">▶ Nghe tất cả</button>
-        <a class="btn btn-ghost" href="#about">Về mình</a>
+        <button class="btn btn-primary" id="playAllBtn">▶ ./play --all</button>
+        <a class="btn" href="#songs">ls ./songs</a>
       </div>
-      <p class="stats" id="stats"></p>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div class="term-bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>zsh — music</span></div>
+      <pre class="term-body" id="term"></pre>
     </div>
   </header>
 
   <main class="wrap">
     <!-- DANH SÁCH -->
     <section id="listView">
+      <div class="sec-head" id="songs">
+        <h2><span class="hash">##</span> songs/</h2>
+        <span class="muted" id="countLabel"></span>
+      </div>
       <div class="toolbar">
-        <input id="search" type="search" placeholder="Tìm tên bài hoặc một câu hát…" aria-label="Tìm bài hát" />
+        <label class="grep">
+          <span class="grep-prefix">$ grep -i</span>
+          <input id="search" type="search" placeholder="&quot;tên bài hoặc một câu hát…&quot;" aria-label="Tìm bài hát" autocomplete="off" />
+          <kbd>/</kbd>
+        </label>
         <div class="chips" id="moodChips" role="group" aria-label="Lọc theo cảm xúc"></div>
       </div>
       <div class="grid" id="songGrid"></div>
-      <p class="empty" id="emptyMsg" hidden>Không tìm thấy bài nào. Thử từ khoá khác nhé!</p>
+      <div class="empty" id="emptyMsg" hidden>
+        <pre>grep: không tìm thấy kết quả nào ¯\_(ツ)_/¯</pre>
+      </div>
     </section>
 
-    <!-- CHI TIẾT BÀI HÁT -->
+    <!-- CHI TIẾT -->
     <section id="detailView" hidden>
-      <a href="#" class="back">← Tất cả bài hát</a>
+      <a href="#" class="back">cd ..</a>
       <div class="detail">
         <aside class="detail-side">
           <div class="cover big" id="dCover"></div>
           <h2 id="dTitle"></h2>
-          <ul class="meta" id="dMeta"></ul>
+          <div class="meta" id="dMeta"></div>
           <p class="note" id="dNote"></p>
-          <button class="btn btn-primary wide" id="dPlay">▶ Nghe demo</button>
-          <a class="btn btn-ghost wide" id="dSheet" target="_blank" rel="noopener" hidden>📄 Xem bản nhạc</a>
-          <button class="btn btn-ghost wide" id="dCopy">Sao chép lời</button>
+          <div class="side-actions">
+            <button class="btn btn-primary wide" id="dPlay">▶ Nghe demo</button>
+            <a class="btn wide" id="dSheet" target="_blank" rel="noopener" hidden>📄 Xem bản nhạc</a>
+            <button class="btn wide" id="dCopy">⧉ Sao chép lời</button>
+            <button class="btn wide" id="dShare">🔗 Copy link bài</button>
+          </div>
         </aside>
-        <article class="lyrics-card">
-          <div class="lyrics-tools">
-            <label class="switch"><input type="checkbox" id="chordToggle" checked /> <span>Hiện hợp âm</span></label>
-            <div class="transpose" id="transposeBox">
-              <button id="tDown" aria-label="Hạ nửa cung">−</button>
-              <span id="tLabel">Tông gốc</span>
-              <button id="tUp" aria-label="Nâng nửa cung">+</button>
-            </div>
-            <div class="fontsize">
-              <button id="fDown" aria-label="Chữ nhỏ hơn">A−</button>
-              <button id="fUp" aria-label="Chữ lớn hơn">A+</button>
+        <article class="editor">
+          <div class="editor-tabs">
+            <span class="tab active" id="dFile">lyrics.txt</span>
+            <div class="editor-tools">
+              <button class="tool on" id="chordToggle" aria-pressed="true">chords: on</button>
+              <span class="tool-group" id="transposeBox">
+                <button class="tool" id="tDown" aria-label="Hạ nửa cung">−</button>
+                <span class="tool-label" id="tLabel">key: gốc</span>
+                <button class="tool" id="tUp" aria-label="Nâng nửa cung">+</button>
+              </span>
+              <span class="tool-group">
+                <button class="tool" id="fDown" aria-label="Chữ nhỏ hơn">A−</button>
+                <button class="tool" id="fUp" aria-label="Chữ lớn hơn">A+</button>
+              </span>
             </div>
           </div>
           <div class="lyrics" id="dLyrics"></div>
+          <div class="statusbar"><span id="dStatus">UTF-8 · Lyrics</span><span id="dLines"></span></div>
         </article>
       </div>
     </section>
 
     <section id="about" class="about">
-      <h2>Về mình</h2>
-      <p id="aboutText"></p>
-      <div class="contact" id="contact"></div>
+      <div class="editor-tabs"><span class="tab active">about.md</span></div>
+      <div class="about-body">
+        <h2><span class="hash">#</span> Về mình</h2>
+        <p id="aboutText"></p>
+        <div class="contact" id="contact"></div>
+      </div>
     </section>
   </main>
 
   <footer class="footer wrap">
-    <p>© <span id="year"></span> <span id="footName"></span>. Lời và nhạc thuộc bản quyền tác giả.</p>
+    <p><span class="cmt">// made with</span> <span class="heart">♥</span> <span class="cmt">&amp; quá nhiều cà phê</span> · © <span id="year"></span> <span id="footName"></span></p>
+    <p class="shortcuts"><kbd>Space</kbd> phát/dừng · <kbd>←</kbd><kbd>→</kbd> tua 5s · <kbd>N</kbd> bài tiếp · <kbd>/</kbd> tìm · <kbd>Ctrl</kbd><kbd>K</kbd> mở nhanh</p>
   </footer>
 
-  <!-- THANH PHÁT NHẠC -->
+  <!-- PLAYER -->
   <div class="player" id="player" hidden>
+    <canvas class="viz" id="viz" aria-hidden="true"></canvas>
     <div class="p-song">
       <div class="cover small" id="pCover"></div>
       <div class="p-text">
@@ -91,21 +128,31 @@
     </div>
     <div class="p-controls">
       <button id="pPrev" aria-label="Bài trước">⏮</button>
-      <button id="pPlay" class="p-play" aria-label="Phát / tạm dừng">▶</button>
+      <button id="pPlay" class="p-play" aria-label="Phát hoặc tạm dừng">▶</button>
       <button id="pNext" aria-label="Bài tiếp">⏭</button>
-      <button id="pLoop" aria-label="Lặp lại bài" title="Lặp lại bài">🔁</button>
+      <button id="pLoop" aria-label="Lặp lại bài" title="Lặp lại bài">↻</button>
     </div>
     <div class="p-progress">
       <span id="pCur">0:00</span>
       <input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Tua" />
       <span id="pDur">0:00</span>
     </div>
-    <input type="range" id="pVol" min="0" max="1" step="0.01" value="0.9" aria-label="Âm lượng" class="p-vol" />
+    <input type="range" id="pVol" class="p-vol" min="0" max="1" step="0.01" value="0.9" aria-label="Âm lượng" />
   </div>
 
+  <!-- COMMAND PALETTE -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-label="Tìm nhanh bài hát">
+      <input id="paletteInput" placeholder="> gõ tên bài…" autocomplete="off" />
+      <ul id="paletteList"></ul>
+      <div class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>Enter</kbd> mở · <kbd>Shift</kbd>+<kbd>Enter</kbd> phát · <kbd>Esc</kbd> đóng</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <audio id="audio" preload="metadata"></audio>
 
-  <script src="data/songs.js"></script>
+  <script src="js/common.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
