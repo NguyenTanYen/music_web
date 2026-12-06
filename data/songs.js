@@ -10,24 +10,5 @@ window.MUSIC_DATA = {
       "youtube": ""
     }
   },
-  "songs": [
-    {
-      "id": "dap-xe-qua-pho",
-      "title": "Đạp Xe Qua Phố (bài mẫu)",
-      "year": 2026,
-      "moods": [
-        "Vui tươi",
-        "Pop"
-      ],
-      "key": "G",
-      "tempo": "118 BPM",
-      "duration": 0,
-      "audio": "",
-      "cover": "",
-      "sheet": "",
-      "note": "Bài mẫu thứ hai, thử bấm đổi tông để xem hợp âm thay đổi.",
-      "lyrics": "# Đoạn 1\n[G]Chiều tan trường [D]đạp xe qua phố\n[Em]Hàng me xanh [C]rơi lá bên đường\n[G]Bạn bè ơi [D]cùng đi chậm thôi\n[C]Để nghe gió [D]hát khúc yêu thương\n\n# Điệp khúc\n[G]La la [D]la, mình cứ [Em]vui thế thôi\n[C]Chuyện hôm [G]qua để gió [D]cuốn đi rồi\n[G]La la [D]la, ngày mai [Em]lại tươi hơn\n[C]Có nhau [D]là đủ [G]rồi",
-      "createdAt": "2026-12-07"
-    }
-  ]
+  "songs": []
 };
