@@ -2,8 +2,8 @@
 window.MUSIC_DATA = {
   "site": {
     "artist": "Nguyễn Tấn Yên",
-    "tagline": "Viết nhạc lúc rảnh, viết code lúc… cũng rảnh. Mấy bài hát nhỏ cho những ngày yêu đời.",
-    "about": "Mình là sinh viên IT, ban ngày debug, ban đêm ôm đàn. Đây là nơi mình cất lời, hợp âm và bản demo tự hát của từng bài. Nghe vui thì nhắn mình một câu nhé!",
+    "tagline": "Góc nhỏ để thả lòng: viết vài câu, đàn vài hợp âm, hát cho nhẹ đầu.",
+    "about": "Mình không phải ca sĩ, hát cũng chẳng hay ho gì đâu. Đây chỉ là góc nhỏ để mình cất những bài viết lúc vui, lúc buồn hay lúc cần giải toả. Demo thu bằng điện thoại, sai nốt là chuyện thường. Nếu bạn nghe thấy có chút gì giống mình thì vậy là đủ vui rồi.",
     "contact": {
       "email": "",
       "facebook": "",
