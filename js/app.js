@@ -420,12 +420,34 @@
   });
   window.addEventListener("hashchange", route);
 
+  /* Khung code bên phải phần "Về mình": dựng từ dữ liệu thật của trang */
+  function renderAboutCode() {
+    const str = (v) => `<span class="s">"${esc(v)}"</span>`;
+    const num = (v) => `<span class="n">${v}</span>`;
+    const moods = [...new Set(SONGS.flatMap((s) => s.moods))];
+    const c = SITE.contact || {};
+    const rows = [
+      ["name", str(SITE.artist || "anonymous")],
+      ["songs", num(SONGS.length)],
+      ["demos", num(SONGS.filter((s) => s.audio).length)],
+      ["moods", `[${moods.map(str).join('<span class="p">, </span>')}]`],
+      ["purpose", str("giải toả tâm trạng")],
+      ["vocal", str("chưa hay, nhưng thật lòng")],
+      c.email && ["email", str(c.email)]
+    ].filter(Boolean);
+    $("aboutCode").innerHTML =
+      `<span class="k">const</span> <span class="v">me</span> <span class="p">= {</span>\n` +
+      rows.map(([k, v]) => `  ${k}<span class="p">:</span> ${v}<span class="p">,</span>`).join("\n") +
+      `\n<span class="p">};</span>`;
+  }
+
   /* ---------------- Khởi tạo ---------------- */
   const short = strip(SITE.artist || "music").split(" ").pop() || "music";
   $("logoName").textContent = short;
   $("artistName").textContent = SITE.artist || "~/music";
   $("tagline").textContent = SITE.tagline || "";
   $("aboutText").textContent = SITE.about || "";
+  renderAboutCode();
   $("footName").textContent = SITE.artist || "";
   $("year").textContent = new Date().getFullYear();
   $("badges").innerHTML =

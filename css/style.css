@@ -234,10 +234,23 @@ kbd {
 
 /* ============ ABOUT ============ */
 .about { margin: 72px 0 24px; background: #181e2a; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 20px; }
-.about-body { padding: 24px 28px 28px; }
-.about h2 { margin: 0 0 10px; font-family: var(--mono); font-size: 1.4rem; }
-.about p { margin: 0; max-width: 700px; color: #dde3ea; }
+.about .tab { padding-left: 24px; padding-right: 24px; }
+.about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 28px 24px; }
+.about-text { min-width: 0; }
+.about h2 { margin: 0 0 12px; font-family: var(--mono); font-size: 1.4rem; line-height: 1.3; }
+.about p { margin: 0; color: #dde3ea; line-height: 1.75; }
+.about-code {
+  margin: 0; min-width: 0; font-family: var(--mono); font-size: .84rem; line-height: 1.8; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;
+  white-space: pre-wrap; word-break: break-word;
+}
+.about-code .k { color: var(--purple); }
+.about-code .v { color: var(--cyan); }
+.about-code .s { color: var(--green); }
+.about-code .n { color: var(--orange); }
+.about-code .p { color: var(--muted); }
 .contact { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.contact:empty { display: none; }
 
 .footer { text-align: center; color: var(--muted); font-size: .84rem; padding-top: 10px; }
 .footer p { margin: 6px 0; }
@@ -301,6 +314,7 @@ input[type=range] { accent-color: var(--green); }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 16px; gap: 28px; }
   .detail { grid-template-columns: 1fr; }
+  .about-body { grid-template-columns: 1fr; gap: 20px; }
   .detail-side { position: static; display: grid; grid-template-columns: 140px 1fr; gap: 0 18px; align-items: start; }
   .detail-side .cover.big { grid-row: span 3; }
   .detail-side h2 { margin-top: 0; }
@@ -311,6 +325,9 @@ input[type=range] { accent-color: var(--green); }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 14px; }
+  .about-body { padding: 22px 16px; }
+  .about .tab { padding-left: 16px; padding-right: 16px; }
+  .about-code { font-size: .76rem; padding: 14px; }
   .kbd-btn kbd, .kbd-btn span { display: none; }
   .kbd-btn::before { content: "⌕"; font-size: 1.1rem; }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
